@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Bestie</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#ffdce6;
+    color:#5a2d41;
+    text-align:center;
+}
+
+.page{
+    display:none;
+    padding:50px 20px;
+}
+
+.active{
+    display:block;
+}
+
+input{
+    padding:12px;
+    width:250px;
+    border-radius:10px;
+    border:none;
+    margin:10px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#c2185b;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+button:hover{
+    background:#a0134a;
+}
+
+.message{
+    max-width:900px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+
+<div class="page active" id="page1">
+
+```
+<h1>Happy Birthday</h1>
+
+<h2>Enter Password</h2>
+
+<input type="password" id="password">
+
+<br>
+
+<button onclick="checkPassword()">Open</button>
+
+<p><b>Hint:</b> Your nickname without any gap</p>
+
+<p id="error" style="color:red;"></p>
+```
+
+</div>
+
+<!-- MESSAGE PAGE -->
+
+<div class="page" id="page2">
+
+```
+<h1>For my only behena</h1>
+
+<div class="message">
+    Happy birthday to the bestttt sister I could ever get!! A gift from God which I got after such a devastating heartbreak. Though our friendship had many hardships and many arguments that almost broke it apart, we passed through all of them and I'm really glad that we're still friends. My words are not enough to explain how important you are to me. You're the only one who can understand me and lift my mood (not really). Thank you so much for listening to my lame jokes and nonsense and still talking with me.
+</div>
+
+<br><br>
+
+<button onclick="showPage('page1')">Go Back</button>
+<button onclick="showPage('page3')">Next</button>
+```
+
+</div>
+
+<!-- POT PAGE -->
+
+<div class="page" id="page3">
+
+```
+<h1>POT</h1>
+
+<div class="message">
+    POT stands for Proof Of Togetherness (as you're a dumbbo, I had to mention this). Through all the chaos, laughter, stupid fights, inside jokes, endless teasing, and unforgettable memories, we have always remained friends. No matter what happens, our friendship will always remain one of my favorite chapters and I'll kill you if you ghost me :D. Thank you for being my person, my comfort, and my partner in crime.
+</div>
+
+<br><br>
+
+<button onclick="showPage('page2')">Go Back</button>
+<button onclick="showPage('page4')">Final Message</button>
+```
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div class="page" id="page4">
+
+```
+<h1>Thank You</h1>
+
+<div class="message">
+    Thank you for being a part of my life. Thank you for every smile, every memory, every conversation, and every moment that made my life better. I love you sooo muchhhh and I am always grateful for you every single day. No matter how much time passes, I promise I will be there for you, to take care of you, and yes... I WILL KEEP ANNOYING YOU FOREVER. Baki I'll not say anything more as mathay uthe jabi -_-. Happy Birthday once again bhondu!
+</div>
+
+<br><br>
+
+<button onclick="showPage('page3')">Go Back</button>
+```
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "bundikaladdo"){
+        showPage("page2");
+    }
+    else{
+        document.getElementById("error").innerHTML = "Wrong Password!";
+    }
+}
+
+function showPage(id){
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
